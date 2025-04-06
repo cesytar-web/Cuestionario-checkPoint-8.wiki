@@ -1,6 +1,6 @@
 # Conceptos básicos utilizados en JavaScript
 
-## 1.- Que tipos de bucles hay en JS?
+## **1.- Que tipos de bucles hay en JS?**
 
 Una de las principales ventajas de la programación es la posibilidad de crear bucles y repeticiones para tareas específicas, y que no tengamos que realizar el mismo código varias veces de forma manual.
 
@@ -17,8 +17,6 @@ Los diversos mecanismos de bucle ofrecen diferentes formas de determinar los pun
 
 
 JavaScript dispone de múltiples tipos de bucles que te permitirán iterar diferentes elementos. Vamos a ver cuáles son y cómo puedes utilizarlos, además de ver también uno o varios ejemplos de cada uno de ellos.
-
-![](https://media.geeksforgeeks.org/wp-content/uploads/20191023174727/1022.png)
 
 ## Bucle for
 
@@ -115,3 +113,677 @@ letras.forEach((letra, i) => {
 El bucle *FOREACH* es una estructura de control diseñada específicamente para recorrer y acceder a los elementos de una colección de manera simplificada.
 
 Las colecciones de elementos son una herramienta muy útil que usaremos todos los días. Por ejemplo, podemos guardar un conjunto de números, de textos, los artículos que ha comprado un cliente, o incluso las funciones a ejecutar sobre una variable.
+
+## Bucle for in
+
+Un bucle for...in solo itera sobre propiedades enumerables que no son símbolo. Los objetos creados a partir de constructores integrados como Arrayy Object han heredado propiedades no enumerables de *Object.prototype* y *String.prototype*, como el método [indexOf()]El bucle iterará sobre todas las propiedades enumerables del objeto en sí y aquellas que el objeto hereda de su cadena de prototipos (las propiedades de los prototipos más cercanos tienen prioridad sobre las de los prototipos más alejados del objeto en su cadena de prototipos).
+
+*Sintaxis*
+
+for (variable in object) {
+...
+}
+
+
+**variable**: Un nombre distinto es asignado a la variable en cada iteración.
+
+**objeto**: Objeto cuyas propiedades enumerables (no de tipo symbol) son iteradas.
+
+*Ejemplo*
+~~~JS
+const objeto = { color: 'azul', lados: '6' };
+
+for (let propiedad in objeto) {
+
+  // Muestra la nombre de la propiedad
+  console.log(propiedad);
+
+  // Muestra el valor de la propiedad
+  console.log(objeto[propiedad]);
+}
+~~~
+
+![](https://estilow3b.com/wp-content/uploads/2021/05/6-JavaScript-Bucles-Declaracion-for-in.png)
+
+## Bucle for of
+
+Este bucle es similar al bucle **forEach**, con la diferencia de que en este bucle es posible usar la sentencia break. Fue introducido en ES6 y, a diferencia del bucle **forEach**, el bucle **for of** no se incluye como una propiedad de los arrays, sino como un bucle nativo. También puedes usar el bucle **for of** con un objeto, obteniendo el valor de cada propiedad en cada iteración.
+
+La diferencia con en bucle **for in** es que, mientras que en bucle **for in** iteras los nombres de las propiedades, en el bucle **for of** iteras los valores de las propiedades.
+
+*Sintaxis*
+
+~~~JS
+const letras = ['a', 'b', 'c', 'd', 'e'];
+
+for (const letra of letras) {
+  // Muestra la letra actual  
+  console.log(letra);
+}
+~~~
+
+#### Contenidos del bucle: for of
+
++ Sentencia break:
+
+A diferencia del bucle forEach, podrás usar la sentencia break para romper el bucle en cualquier momento, tal y como puedes ver en este ejemplo:
+
+~~~JS
+const letras = ['a', 'b', 'c', 'd', 'e'];
+
+for (const letra of letras) {
+  console.log(letra);
+  if (letra === 'c') {
+    break;
+  }
+}
+~~~
+De esta forma, el bucle finalizará su ejecución cuando se llege a la iteración en la que la variable letra tiene el valor 'c',  momento en el que se ejecutará la sentencia break.
+
++ Sentencia continue
+
+Además de usar la sentencia break, que finalizará la ejecución del bucle, también puedes usar la sentencia continue, que simplemetne se saltará la iteración actual, pasando a al siguiente:
+~~~JS
+const letras = ['a', 'b', 'c', 'd', 'e'];
+
+for (const letra of letras) {
+  if (letra === 'c') {
+    continue;
+  }
+  console.log(letra);
+}
+~~~
+
+De este modo, se imprimirán por la consola todas las letras del ejemplo anterior a excepción de la letra 'c'.
+
++ Función entries()
+
+En caso de que necesites obtener el índice del elemento actual y no solamente su valor, puedes usar la función entries(), tal y como puedes ver en este ejemplo:
+
+~~~JS
+const letras = ['a', 'b', 'c', 'd', 'e'];
+
+for (const [indice, letra] of letras.entries()) {
+  console.log(indice);
+  console.log(letra);
+}
+~~~
+
+El código de este ejemplo mostrará por la consola tanto el índice de la letra actual como su valor.
+
+Si te fijas, hemos usado const en lugar de let, ya que el bucle **for of** crea un nuevo ámbito o contexto con cada nueva iteración, de modo que podemos usar const en lugar de let sin temor a obtener algún error.
+
+## Bucle while
+
+Este bucle se ejecutará siempre que se cumpla la condición definida. Es importante que la condición se cumpla en algún momento, siendo algo que debería suceder en el interior del bucle. Es posible usar la sentencia break para interrumpir el bucle, y también la sentencia continue para avanzar a la siguiente iteración.
+
+*Sintaxis*
+
+while (condicion)
+
+  sentencia
+
+**Condicion**
+
+Una expresión que se evalúa antes de cada paso del bucle. Si esta condición se evalúa como verdadera, se ejecuta sentencia. Cuando la condición se evalúa como false, la ejecución continúa con la sentencia posterior al bucle **while**.
+
+**Sentencia**
+
+Una sentencia que se ejecuta mientras la condición se evalúa como verdadera. Para ejecutar múltiples sentencias dentro de un bucle, utiliza una sentencia block ({ ... }) para agrupar esas sentencias.
+
+![](https://i.ytimg.com/vi/mhf1MTbkeTQ/maxresdefault.jpg)
+
+__Ejemplo__
+
+El siguiente bucle while itera mientras n es menor que tres.
+
+~~~JS
+n = 0;
+x = 0;
+while (n < 3) {
+  n++;
+  x += n;
+}
+~~~
+Cada interación, el bucle incrementa n y la añade a x. Por lo tanto, x y n toman los siguientes valores:
+
++ Después del primer pase: n = 1 y x = 1
++ Después del segundo pase: n = 2 y x = 3
++ Después del tercer pase: n = 3 y x = 6
+
+Después de completar el tercer pase, la condición n < 3 no será verdadera más tiempo, por lo que el bucle terminará.
+
+**Ejemplo**
+
+~~~JS
+const letras = ['a', 'b', 'c', 'd', 'e'];
+let i = 0;
+
+while (i < letras.length) {
+
+  // Muestra la letra actual
+  console.log(letras[i]);
+
+  // Muestra el índice actual
+  console.log(i);
+  i = i + 1;
+}
+~~~
+
+## Bucle do while
+
+Este bucle, al igual que el bucle while, se ejecutará siempre que se cumpla la condición definida. A diferencia del bucle while, que podría no llegar a ejecutarse si no se cumple al condición especificada, en bucle do while se ejecutará al menos una vez, ya que la condición se comprueba el final del bucle.
+
+Es posible usar la sentencia break para interrumpir el bucle y también la sentencia continue par avanzar a la siguiente iteración.
+
+![](https://estilow3b.com/wp-content/uploads/2021/05/4-JavaScript-Bucles-Declaracion-do-while.png)
+
+
+**Sintaxis**
+~~~JS
+ do {
+
+   *Sentencias;*
+
+} while (*condicion*);
+~~~
+
+**sentencia(s)**: Una sentencia es ejecutada por lo menos una vez antes de que la condición o expresión booleana sea evaluada y es re-ejecutada cada vez que la condición devuelve true.
+
+__condición:__ Aquí la condición es una expresión booleana. Si la expresión booleana evalúa a true, las sentencias son ejecutadas de nuevo. Cuando la expresión booleana devuelve false, el bucle finaliza.
+
+
+**Ejemplo**
+
+~~~JS
+const letras = ['a', 'b', 'c', 'd', 'e'];
+let i = 0;
+do {
+
+  // Muestra la letra actual
+  console.log(letras[i]);
+
+  // Muestra el índice actual
+  console.log(i);
+  i = i + 1;
+} while (i < letras.length);
+~~~
+
+#### Como iterar con bucles Do while en JS
+
+- Los bucles Do...While aseguran que el código se ejecute por lo menos una vez, y luego de esta primera ejecución, si la condición dentro del while() es true, continúa con el bucle, de otra forma, se detiene.
+
+~~~JS
+var miArray = [];
+var i = 10;
+
+do {
+  miArray.push(i);
+  i++;
+} while(i <= 10);
+~~~
+
+![](https://media.geeksforgeeks.org/wp-content/uploads/20191023174727/1022.png)
+
+## **2.- Cuales son las diferencias entre const, let y var?**
+
+**Var**, **let** y **const** son palabras clave que se utilizan en JavaScript para declarar variables. Aunque todas se utilizan para almacenar valores, cada una tiene sus propias características y diferencias. Es importante entender estas diferencias para poder utilizar la palabra clave correcta en cada situación.
+
+En programación, la declaración de variables es fundamental. Las variables son utilizadas para almacenar valores que se pueden utilizar en el código. JavaScript es un lenguaje de programación muy popular que utiliza diferentes palabras clave para declarar variables. **Var**, **let** y **const** son las más utilizadas. Aunque todas se utilizan para declarar variables, cada una tiene sus propias características y diferencias que las hacen únicas. Es importante saber cuándo y cómo utilizar cada una de estas palabras clave para mejorar la calidad del código y evitar errores.
+
+En JavaScript, var, let y const son palabras clave utilizadas para declarar variables, pero se diferencian en su alcance y comportamiento de asignación.
+
+![](https://i.pinimg.com/originals/41/b2/64/41b26452997c35976db99c79e5998c16.jpg)
+
+__var__ 
+
+Las variables declaradas con var tienen un alcance de función o global, lo que significa que son accesibles desde cualquier lugar dentro de la función o desde cualquier lugar en el archivo si se declaran fuera de una función.
+
+* **Ambito de var**
+
+El ámbito, significa esencialmente dónde están disponibles estas variables para su uso. Las declaraciones var tienen un ámbito global o un ámbito de función/local.
+
+El ámbito es global cuando una variable var se declara fuera de una función. Esto significa que cualquier variable que se declare con var fuera de una función está disponible para su uso en toda la pantalla.
+
+var tiene un ámbito local cuando se declara dentro de una función. Esto significa que está disponible y solo se puede acceder a ella dentro de esa función.
+
+Para entenderlo mejor, tenemos el siguiente ejemplo:
+~~~JS
+  var saludar = "hey, hola";
+    
+    function nuevaFuncion() {
+        var hola = "hola";
+    }
+~~~
+
+Aquí, saludar tiene un ámbito global porque existe fuera de la función mientras que hola tiene un ámbito local. Así que no podemos acceder a la variable hola fuera de la función. Así que si realizamos esto:
+
+~~~JS
+ var tester = "hey, hola";
+    
+    function nuevaFuncion() {
+        var hola = "hola";
+    }
+    console.log(hola); // error: hola is not defined
+~~~
+Obtendremos un error que se debe a que hola no está disponible fuera de la función.
+
+
+* __Las variables con var se pueden volver a declarar y modificar__
+
+Esto significa que podemos hacer esto dentro del mismo ámbito y no obtendremos un error.
+
+~~~JS
+ var saludar = "hey, hola";
+    var saludar = "dice Hola tambien";
+~~~
+
+y esto también
+
+~~~JS
+ var saludar = "hey, hola";
+    saludar = "dice Hola tambien";
+~~~
+
++ __Hosting de var__
+
+Hoisting es un mecanismo de JavaScript en el que las variables y declaraciones de funciones se mueven a la parte superior de su ámbito antes de la ejecución del código. Esto significa que si hacemos esto:
+
+~~~JS
+ console.log (saludar);
+    var saludar = "dice hola"
+~~~
+se interpreta así:
+
+~~~JS
+  var saludar;
+    console.log(saludar); // saludar is undefined
+    saludar = "dice hola"
+~~~
+
+Entonces las variables con var se elevan a la parte superior de su ámbito y se inicializan con un valor de undefined.
+
++ __Problemas con var__
+
+Hay una debilidad que viene con  var. Usaré el ejemplo de abajo para explicarlo:
+
+~~~JS
+var saludar = "hey, hola";
+    var tiempos = 4;
+
+    if (tiempos > 3) {
+        var saludar = "dice Hola tambien"; 
+    }
+    
+    console.log(saludar) // "dice Hola tambien"
+~~~
+
+Por lo tanto, como tiempos > 3 devuelve true, saludar se redefine para "dice Hola tambien". Aunque esto no es un problema si quieres redefinir saludar a conciencia, se convierte en un problema cuando no te das cuenta de que la variable saludar ha sido definida antes.
+
+Si has utilizado saludar en otras partes de tu código, puede que te sorprenda la salida que puedes obtener. Esto probablemente causará muchos errores en tu código. Por eso son necesarios let y const.
+
+__let__
+
+Las variables declaradas con let tienen un alcance de bloque, lo que significa que solo son accesibles dentro del bloque de código donde se declaran. También se les puede reasignar un nuevo valor.
+
+let es ahora preferible para la declaración de variables. No es una sorpresa, ya que es una mejora de las declaraciones con var. También resuelve el problema con var que acabamos de cubrir. Consideremos por qué esto es así.
+
++ __let tiene un ámbito de bloque__
+
+Un bloque es un trozo de código delimitado por {}. Un bloque vive entre llaves. Todo lo que está dentro de llaves es un bloque.
+
+Así que una variable declarada en un bloque con let  solo está disponible para su uso dentro de ese bloque. Permíteme explicar esto con un ejemplo:
+~~~JS
+let saludar = "dice Hola";
+   let tiempos = 4;
+
+   if (tiempos > 3) {
+        let hola = "dice Hola tambien";
+        console.log(hola);// "dice Hola tambien"
+    }
+   console.log(hola) // hola is not defined
+~~~
+
+Vemos que el uso de hola fuera de su bloque (las llaves donde se definió) devuelve un error. Esto se debe a que las variables let tienen un alcance de bloque.
+
++ **let puede modificarse pero no volver a declararse**
+
+Al igual que var,  una variable declarada con let puede ser actualizada dentro de su ámbito. A diferencia de var, una variable let no puede ser re-declarada dentro de su ámbito. Así que mientras esto funciona:
+
+~~~JS
+ let saludar = "dice Hola";
+    saludar = "dice Hola tambien";
+~~~
+esto devolverá un error:
+
+~~~JS
+let saludar = "dice Hola";
+    let saludar = "dice Hola tambien"; // error: Identifier 'saludar' has already been declared
+~~~
+Sin embargo, si la misma variable se define en diferentes ámbitos, no habrá ningún error:
+
+~~~JS
+  let saludar = "dice Hola";
+    if (true) {
+        let saludar = "dice Hola tambien";
+        console.log(saludar); // "dice Hola tambien"
+    }
+    console.log(saludar); // "dice Hola"
+~~~
+
+¿Por qué no hay ningún error? Esto se debe a que ambas instancias son tratadas como variables diferentes, ya que tienen ámbitos diferentes.
+
+Este hecho hace que let sea una mejor opción que var. Cuando se utiliza let, no hay que preocuparse de sí se ha utilizado un nombre para una variable antes, puesto que una variable solo existe dentro de su ámbito.
+
+Además, como una variable no puede ser declarada más de una vez dentro de un ámbito, entonces el problema discutido anteriormente que ocurre con var no sucede.
+
++ __Hoisting de let__
+
+Al igual que  var, las declaraciones let se elevan a la parte superior. A diferencia de var que se inicializa como undefined, la palabra clave let no se inicializa. Sí que si intentas usar una variable let antes de declararla, obtendrás un Reference Error.
+
+![](https://i.pinimg.com/736x/d9/93/26/d9932695d8538e6d112bac6764a41d46.jpg)
+
+
+__const__
+
+Las variables declaradas con const también tienen un alcance de bloque, pero no se les puede reasignar un nuevo valor después de ser declaradas.
+
+**const** funciona similar a var, pero con unas cuantas diferencias grandes.
+Primero, const tiene alcance de bloque, mientras que var tiene alcance de función.
+
+*¿Qué es un bloque?*
+
+Un bloque se refiere a cualquier espacio que esté entre llaves de apertura y cierre. Esto puede parecer confuso al principio. Escribamos nuestro ejemplo anterior, pero esta vez usando const en vez de var al declarar nuestra variable dobleDeEdad.
+
+~~~JS
+var edad = 27
+if (edad) {
+ const dobleDeEdad = edad + edad
+ console.log(`El doble de tu edad actual es ${dobleDeEdad}`)
+}
+~~~
+Ahora escribe dobleDeEdad en tu consola y presiona Enter. Te debería arrojar un error, dobleDeEdad is not defined ( dobleDeEdad no está definida). Esto es porque const tiene alcance de bloque: solo existe dentro del bloque donde fue definida.
+
+La variable dobleDeEdad está 'atrapada' dentro de las dos llaves de apertura y cierre. El código que está dentro de dichas llaves si puede acceder a dobleDeEdad, pero ningún código fuera de estas lo puede hacer.
+
+Al usar const en vez de var, nuestro problema anterior es solucionado. Nuestra variable dobleDeEdad ya no se está 'filtrando' en nuestro ámbito global innecesariamente. En cambio, solo está disponible dentro del bloque de código donde fue creada.
+
++ _const no puede modificarse ni volver a declararse__
+
+Esto significa que el valor de una variable declarada con const s el mismo dentro de su ámbito. No se puede actualizar ni volver a declarar. Así que si declaramos una variable con const, no podemos hacer esto:
+~~~JS
+const saludar = "dice Hola";
+    saludar = "dice Hola tambien";// error: Assignment to constant variable. 
+~~~
+
+ni esto:
+~~~JS
+const saludar = "dice Hola";
+    const saludar = "dice Hola tambien";// error: Identifier 'saludar' has already been declared
+~~~
+
+Por lo tanto, toda declaración const, debe ser inicializada en el momento de la declaración.
+
+Este comportamiento es algo diferente cuando se trata de objetos declarados con const. Mientras que un objeto const no se puede actualizar, las propiedades de este objeto sí se pueden actualizar. Como resultado, si declaramos un objeto const como este:
+~~~JS
+   const saludar = {
+        mensaje: "dice Hola",
+        tiempos: 4
+    }
+~~~
+
+mientras que no podemos hacer esto:
+
+~~~JS
+ saludar = {
+        palabras: "Hola",
+        numero: "cinco"
+    } // error:  Assignment to constant variable.
+~~~
+podemos hacer esto:
+
+~~~JS
+ saludar.mensaje = "dice Hola tambien";
+~~~
+
+Esto actualizará el valor de saludar.mensaje sin devolver errores.
+
++ __Hosting de const__
+
+Al igual que let, const las declaraciones const se elevan a la parte superior, pero no se inicializan.
+
+En caso de que no hayas notado las diferencias, aquí están:
+
++ Las declaraciones var tienen un ámbito global o un ámbito función/local, mientras que let y const tienen un ámbito de bloque.
+
+* Las variables var pueden ser modificadas y re-declaradas dentro de su ámbito; las variables let pueden ser modificadas, pero no re-declaradas; las variables const no pueden ser modificadas ni re-declaradas.
+
++ Todas ellas se elevan a la parte superior de su ámbito. Pero mientras que las variables var se inicializan con undefined, let y const no se inicializan.
+
+- Mientras que var y let pueden ser declaradas sin ser inicializadas, const debe ser inicializada durante la declaración.
+
+![](https://miro.medium.com/v2/resize:fit:1200/0*mYuuRwjUfUOAdHpo.jpg)
+
+### Cuando debería usar var, let o const:
+
+La elección de cuándo usar var, let o const en JavaScript depende del alcance que se desea dar a la variable y si se requiere reasignar el valor de la variable. Aquí hay algunas pautas generales para ayudarte a decidir:
+
+1. Usa var si necesitas una variable que sea accesible desde cualquier parte de la función en la que se declara. Ten en cuenta que las variables declaradas con var tienen alcance de función.
+
+2. Usa let si necesitas una variable que solo sea accesible dentro del bloque en el que se declara. Las variables declaradas con let tienen alcance de bloque.
+
+3. Usa const si necesitas una variable cuyo valor no cambie en el futuro. Las variables declaradas con const no pueden ser reasignadas una vez que se les ha asignado un valor inicial.
+
+Es importante tener en cuenta que, aunque let y const son más modernos y se consideran mejores prácticas para la declaración de variables en JavaScript, aún hay situaciones en las que var puede ser útil, como por ejemplo en iteraciones de bucles.
+
+### Cuál es la mejor práctica al declarar variables en JS:
+
+La mejor práctica al declarar variables en JavaScript es utilizar let o const en lugar de var. Las variables declaradas con let y const tienen un alcance más claro y más predecible que las variables declaradas con var. Además, las variables declaradas con const son inmutables, lo que ayuda a evitar errores al cambiar accidentalmente el valor de la variable.
+
+Otras buenas prácticas incluyen:
+
++ Declarar todas las variables al principio del ámbito en el que se utilizarán.
+
++ Asignar un valor inicial a todas las variables.
+
++ Utilizar nombres de variables descriptivos y legibles para facilitar la lectura y el mantenimiento del código.
+
++ Evitar la reasignación de valores a las variables, en especial si se han declarado con const.
+
++ Limitar el alcance de las variables tanto como sea posible para evitar posibles colisiones de nombres o conflictos en el código.
+
+### Conclusion
+
+La diferencia entre var, let y const en JavaScript es importante para entender el alcance de las variables en un programa.
+
+Mientras que var tiene un ámbito global o un ámbito función/local, let y const tienen un ámbito de bloque. Además, las declaraciones const no pueden ser reasignadas, mientras que las declaraciones let sí pueden serlo.
+
+Es importante tener en cuenta que var no se recomienda utilizarla, a menos de que se tenga que ejecutar el código en un ambiente que no soporte ES6. En cambio, let y const son formas más seguras de declarar variables en JavaScript.
+
+~~~
+ La elección entre var, let y const dependerá del alcance y la necesidad de reasignar valores de las variables en un programa. Es importante entender estas diferencias para escribir un código limpio y eficiente en JavaScript.
+~~~
+
+## **Que es una función de flecha?**
+
+Las Arrow functions, funciones flecha o «fat arrow» son una forma corta y compacta de escribir las funciones tradicionales de Javascript. A grandes rasgos, se trata de eliminar la palabra function y añadir el texto => antes de abrir las llaves:
+~~~JS
+const func = function () {
+  return "Función tradicional.";
+};
+
+const func = () => {
+  return "Función flecha.";
+};
+~~~
+
+![](https://i.ytimg.com/vi/aIKL5tQP25Y/hqdefault.jpg)
+
+Las Funciones Flecha o Arrow Functions son una nueva sintaxis para definir funciones anónimas en JavaScript de un modo más conciso. Al ser una sintaxis abreviada, nos ahorrará bastante tiempo, además de simplificar el ámbito de la función. Es una de las características más utilizadas de [ES6]
+Actualmente, la mayor parte de los navegadores soportan ya las Funciones Flecha, por lo que podemos utilizarlas sin peligro alguno. Eso sí, no están soportadas por ninguna versión de Internet Explorer.
+
+Para definir una Función Flecha utilizamos el símbolo «=>», cuya forma nos recuerda a la de una flecha doble. No es necesario escribir ni la palabra function ni las llaves de apertura y de cierre de función, siendo un caso parecido a las Lambdas de lenguajes como Python o C#. Las funciones flecha pueden definirse en una sola línea.
+
+**Funciones Flecha, lo básico**
+
+Hay otra sintaxis muy simple y concisa para crear funciones, que a menudo es mejor que las Expresiones de funciones.
+
+Se llama “funciones de flecha”, porque se ve así:
+~~~JS
+let func = (arg1, arg2, ..., argN) => expression;
+~~~
+
+Esto crea una función func que acepta los parámetros arg1..argN, luego evalúa la expression del lado derecho mediante su uso y devuelve su resultado.
+
+En otras palabras, es la versión más corta de:
+~~~JS
+let func = function(arg1, arg2, ..., argN) {
+  return expression;
+};
+~~~
+Veamos un ejemplo concreto:
+~~~JS
+let sum = (a, b) => a + b;
+
+/* Esta función de flecha es una forma más corta de:
+
+let sum = function(a, b) {
+  return a + b;
+};
+*/
+
+alert( sum(1, 2) ); // 3
+~~~
+Como puedes ver, (a, b) => a + b significa una función que acepta dos argumentos llamados a y b. Tras la ejecución, evalúa la expresión a + b y devuelve el resultado.
+
+~~~
+Las funciones de flecha son útiles para acciones simples, especialmente las de una sola línea. Vienen en dos variantes:
+
+Sin llaves: (...args) => expression – el lado derecho es una expresión: la función la evalúa y devuelve el resultado. Pueden omitirse los paréntesis si solo hay un argumento, por ejemplo n => n*2.
+Con llaves: (...args) => { body } – las llaves nos permiten escribir varias declaraciones dentro de la función, pero necesitamos un return explícito para devolver algo.
+~~~
+
+![](https://i.ytimg.com/vi/9qvweKt-TMA/maxresdefault.jpg)
+
+- **Sintaxis con un parámetro**
+
+En caso de utilizar un solo parámetro, podemos obviar los paréntesis que rodean al parámetro. Como ejemplo, una función que calcule el cuadrado de un número:
+
+~~~JS
+var cuadradoEs5 = function(x) {
+    return x * x;
+};
+
+// ES6
+const cuadradoEs6 = (x) => { return x * x };
+
+console.log(cuadradoEs6(3)); // 9
+~~~
+
+- **Sintaxis sin parámetros**
+
+En caso de no utilizar ningún parámetro, tendremos que escribir igualmente los paréntesis. Como ejemplo, una función que haga un alert:
+~~~JS
+var holaEs5 = function() {
+    alert('Hola');
+};
+
+// ES6
+const holaEs6 = () => { alert('Hola'); };
+
+holaEs6();
+~~~
+
+- **Sintaxis de expresión literal**
+Las funciones flecha también pueden devolver un objeto en su forma de expresión literal. Los objetos se definen entre llaves, algo que entraría en conflicto con la definición de las funciones flecha. Es por ello que para devolver un literal tendremos que rodear a la función de paréntesis. Es decir, que además de las llaves, tendremos que colocar un paréntesis de apertura y otro de cierre. Como ejemplo, esta función que transforma dos parámetros en un objeto:
+~~~JS
+var agregarIdEs5 = function(id, nombre) {
+    return {
+        id: id,
+        nombre: nombre
+    }
+};
+
+// ES6
+const agregarIdEs6 = (id, nombre) => ({ id: id, nombre: nombre });
+
+console.log(agregarIdEs6(1, "Edu")); // Object {id: 1, nombre: "Edu"}
+~~~
+
+#### __Cómo utilizar las Funciones Flecha__
+
+Vamos a ver una serie de ejemplos en los que podrás ver claramente las ventajas de las Funciones Flechas.
+
++ Manipulación de Arrays
+
+Un caso de uso muy extendido de las Funciones Flecha es la manipulación de arrays. En este ejemplo vamos a definir un array de automóviles con su nombre y su precio. Seguidamente, crearemos una función para extraer los precios de todos los automóviles tanto con ES5 como con ES6:
+~~~JS
+const automoviles = [
+    { name:'Renault Megane', precio:16000 },
+    { name:'Toyota Corolla', precio:17000 },
+    { name:'Honda Civic', precio:18000 }
+];
+
+// ES5
+var precios = automoviles.map(function(automovil) {
+    return automoviles.precio;
+});
+
+console.log(precios); // [16000, 17000, 18000]
+
+// ES6
+const precios = automoviles.map(automovil => automovil.precio);
+
+console.log(precios); // [16000, 17000, 18000]
+~~~
+Como vemos, la segunda función es más corta y concisa, siendo además más fácil de leer.
+
+Vamos a ver otro ejemplo en el que filtramos aquellos números de un array que son divisibles entre tres.
+~~~JS
+const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+
+// ES5
+var divisibleEntreCuatroES5 = array.filter(function (n){
+    return n % 4 === 0;
+});
+
+// ES6
+const divisibleEntreCuatroES6 = array.filter(n => n % 4 === 0);
+
+console.log(divisibleEntreCuatroES6); // [4, 8, 12, 16, 20]
+~~~
+
+#### Consideraciones acerca de las Funciones Flecha
+
+Las Funciones Flecha, al igual que todo, tienen sus ventajas e inconvenientes. En este apartado veremos cuáles son.
+
+Para empezar, la sintaxis de las funciones puede resultar más confusa para cierto número de personas e incluso hacer que éste sea más difícil de leer, al ser menos natural. Al menos, esto es lo que opinan algunas personas, pero lo cierto es que hay más desarrolladores a favor de su uso que en contra.
+
+Para que no odies las Funciones Flecha por múltiples errores que podrías pensar erradamente que son fallos, hay diversas cosas que debes tener en cuenta:
+
+1. This: La palabra this funciona de un modo diferente en las Funciones Flecha. El valor de this no puede ser modificado dentro de la función y, aunque lo intentes, comprobarás que su valor es el mismo que aquel con el que se ha llamado a la función. Los métodos call, apply y bind, tampoco alterarán su valor.
+
+2. Constructores: Las funciones flecha no pueden ser utilizadas como constructores del mismo modo que el resto de funciones. Si utilizas la palabra reservada new con una Función Flecha, obtendrás un error. Estas funciones no tienen una propiedad prototype u otros métodos internos. Los constructores se usan habitualmente para clear objetos de una clase, así que lo mejor es que utilices las clases que también se han incorporado en ES6.
+
+3. Generadores: Las funciones flecha no pueden ser utilizadas como generadores, que son las funciones definidas con al sintaxis *function*.
+
+4. Argumentos: Las Funciones Flecha no disponen de una variable interna definida como arguments como sí tienen otras funciones. La variable arguments es un array que nos permite obtener los argumentos de una función, algo útil en caso de que una función tenga un número indeterminado de argumentos. Recuerda que esta funcionalidad no está disponible en las Funciones Flecha.
+
+#### **Cuando utilizar una función flecha**
+
+El cuándo y el dónde utilizar las Funciones Flecha depende de ti, pero aquí van tres recomendaciones.
+
+Utiliza las funciones clásicas -function- en el ámbito global y para las propiedades definidas como Object.prototype.
+
+Para el resto de las funciones, salvo cuando defines un constructor, que deberás utilizar class, puedes utilizar funciones flecha siempre y cuando sus particulares características no te impidan crearla. De hecho, es de esperar que al igual que ha ocurrido con let y const, este método sea el estándar para definir una función.
+
+
+
+
+
+
+
+
+
+
+

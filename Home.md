@@ -649,8 +649,8 @@ let sum = function(a, b) {
 alert( sum(1, 2) ); // 3
 ~~~
 Como puedes ver, (a, b) => a + b significa una función que acepta dos argumentos llamados a y b. Tras la ejecución, evalúa la expresión a + b y devuelve el resultado.
-
 ~~~
+
 Las funciones de flecha son útiles para acciones simples, especialmente las de una sola línea. Vienen en dos variantes:
 
 Sin llaves: (...args) => expression – el lado derecho es una expresión: la función la evalúa y devuelve el resultado. Pueden omitirse los paréntesis si solo hay un argumento, por ejemplo n => n*2.
@@ -803,9 +803,7 @@ En este ejemplo, el objeto persona tiene tres propiedades: nombre, edad y ciudad
 
 Es una expresión que te permite extraer o “destructurar” datos desde estructuras de datos como arreglos, objetos, mapas y conjuntos y crear nuevas variables con ese dato en particular.
 
-
 Te permite extraer propiedades de un objeto, elementos de un arreglo de una manera “sencilla” y de una sola vez.
-
 
 Pensemos en una estructura de datos común y una tarea repetitiva
 
@@ -816,9 +814,7 @@ Pensemos en una estructura de datos común y una tarea repetitiva
 3. Valores por defecto : La deconstrucción permite asignar valores por defecto a variables si la propiedad no existe en el objeto.
 4. Renombrado de variables : Se pueden renombrar las variables al deconstruir, lo que es útil para evitar conflictos de nombres.
 
-
 Imagina que queremos extraer datos de un arreglo. ¿cómo se haría esto?
-
 ~~~JS
 let introduccion = ["Hola", "Yo" , "soy", "Sarah"];
 let saludo = introduccion[0];
@@ -1228,15 +1224,15 @@ mostrarFrutas(...nuevasFrutas); // Output: manzana banana pera
 
 1. **Reutilización:**
 
-+ Puedes utilizar el resultado de la expansión en múltiples partes de tu código.
+Puedes utilizar el resultado de la expansión en múltiples partes de tu código.
 
 2. __Modificaciones:__
 
-+ Puedes modificar el nuevo array o objeto sin afectar al original.
+Puedes modificar el nuevo array o objeto sin afectar al original.
 
 3. **Claridad:**
 
-+ Hace que el código sea más legible y comprensible.
+Hace que el código sea más legible y comprensible.
 
 ### **¿EN QUE OTROS ITERABLES PODEMOS USAR EL OPERADOR SPREAD EN JAVASCRIPT?**
 

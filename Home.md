@@ -1783,6 +1783,7 @@ Aunque POO tiene muchas ventajas, también tiene algunas desventajas que deben t
 La programación orientada a objetos puede ser difícil de entender para los nuevos programadores. El concepto de objetos, clases y herencia puede ser abrumador, lo que hace que la POO sea menos accesible para los principiantes.
 
 2. ***Velocidad***
+
 La programación orientada a objetos puede ser más lenta que otros enfoques. Esto se debe a que la POO involucra una capa adicional de abstracción, lo que puede disminuir el rendimiento de las aplicaciones.
 
 3. ***Tamaño del código***
@@ -1805,5 +1806,5 @@ POO puede llevar a un aumento en el tamaño del código, que puede dificultar su
 
 + Finalmente, recomendamos usar comentarios en el código. Aunque es importante escribir código claro y descriptivo, también es útil para otros programadores leer comentarios que expliquen la lógica detrás del código y cómo funciona.
 
-## **7. Que es una promesa JS?
+## **7. Que es una promesa JS?**
 

@@ -215,15 +215,9 @@ Si te fijas, hemos usado const en lugar de let, ya que el bucle **for of** crea 
 
 ## Bucle while
 
-Este bucle se ejecutará siempre que se cumpla la condición definida. Es importante que la condición se cumpla en algún momento, siendo algo que debería suceder en el interior del bucle. Es posible usar la sentencia break para interrumpir el bucle, y también la sentencia continue para avanzar a la siguiente iteración.
+Este bucle se ejecutará siempre que se cumpla la condición definida. Es importante que la condición se cumpla en algún momento, siendo algo que debería suceder en el interior del bucle. Es posible usar la sentencia break para interrumpir el bucle, y también la sentencia continúe para avanzar a la siguiente iteración.
 
-*Sintaxis*
-
-while (condicion)
-
-  sentencia
-
-**Condicion**
+**Condición**
 
 Una expresión que se evalúa antes de cada paso del bucle. Si esta condición se evalúa como verdadera, se ejecuta sentencia. Cuando la condición se evalúa como false, la ejecución continúa con la sentencia posterior al bucle **while**.
 
@@ -1255,6 +1249,7 @@ Si bien los arrays son los iterables más comunes donde se utiliza el operador s
 const saludo = "Hola";
 const letras = [...saludo]; // letras será ['H', 'o', 'l', 'a']
 ~~~
+
 2. **Objetos (con ciertas restricciones):** Aunque los objetos no son iterables por defecto, puedes usar el operador spread para copiar propiedades de un objeto a otro. Sin embargo, hay que tener en cuenta que:
 
 + **Solo propiedades enumerables:** El operador spread copia solo las propiedades enumerables de un objeto.
@@ -1399,7 +1394,6 @@ function limpiarEspacios(...cadenas) {
 }
 ~~~
 
-
 En este caso hemos usado el operador "..." en la invocación de una función, luego lo que quiere decir es que una lista de parámetros la convertirá en un array.
 
 Podemos ver el ejemplo en marcha con este código.
@@ -1436,5 +1430,380 @@ Esperamos que estas explicaciones sobre el operador spread, también llamado ope
 Aunque comparta sintaxis con el operador rest ES6, esperamos que no te lies al usarlo y puedas distinguir qué hace cada cual. Rest sirve para convertir una lista en un array y spread para hacer el paso contrario, a partir de un array generar una lista.
 
 
+## **6. ¿Qué es la programación orientada a objetos?**
 
+La Programación Orientada a Objetos (POO, o en inglés OOP) es un estilo de programación muy utilizado, donde creas y utilizas estructuras de datos de una forma muy similar a la vida real, lo que facilita considerablemente la forma de planificar y preparar el código de tus programas o aplicaciones.
+
+![](https://edteam-media.s3.amazonaws.com/infographics/original/0ac8710b-1d6f-4f31-a5df-4a9dd3c8a903.png)
+
+Podemos entender la programación Orientada a objetos (POO) como una forma especial de programar, más cercana a como expresaríamos las cosas en la vida real que otros tipos de programación, que permite diseñar mejor las aplicaciones, llegando a mayores cotas de complejidad, sin que el código se vuelva inmanejable.
+
+
+Al programar orientado a objetos tenemos que aprender a pensar cómo resolver los problemas de una manera distinta a como se realizaba anteriormente, en la programación estructurada. Ahora tendremos que escribir nuestros programas en términos de clases, objetos, propiedades, métodos y otras cosas que veremos rápidamente para aclarar conceptos y dar una pequeña base que permita soltarnos un poco con los conceptos de este tipo de programación.
+
+La idea básica de la POO es que usamos objetos para modelar cosas del mundo real que queremos representar en nuestros programas, y/o proporcionamos una manera simple para acceder a la funcionalidad que, de otra manera, sería difícil o imposible de usar.
+
+Los objetos pueden contener información y código relacionados, los cuales representan información acerca de lo que estás tratando de modelar, y la funcionalidad o comportamiento que deseas que tengas. Los datos de un Objeto (y frecuentemente, también las funciones) se pueden almacenar ordenadamente (la palabra oficial es encapsular ) dentro del paquete de un objeto (al que se puede asignar un nombre específico, llamado a veces espacio de nombres ), haciendo fácil de estructurar y acceder; los objetos también se usan como almacenes de datos que se pueden enviar fácilmente a través de la red.
+
+![](https://tecsify.com/blog/wp-content/uploads/2022/05/pooperritos.jpg)
+
+Al programar orientado a objetos tenemos que aprender a pensar cómo resolver los problemas de una manera distinta a como se realizaba anteriormente, en la programación estructurada. Ahora tendremos que escribir nuestros programas en términos de clases, objetos, propiedades, métodos y otras cosas que veremos rápidamente para aclarar conceptos y dar una pequeña base que permita soltarnos un poco con los conceptos de este tipo de programación.
+
+### **Problemas Comunes**
+
+Cuando comenzamos a programar, nuestros ejemplos son bastante sencillos y faciles de controlar y modificar. Sin embargo, a medida que tenemos que programar cosas más complejas, todo se vuelve más complicado de organizar. Uno de los problemas más faciles de observar, es que comenzamos a tener una gran cantidad de variables y funciones, que al estar inconexas en nuestro código, es fácil que al seguir añadiendo más variables y funciones, nuestro código se descontrole y se vuelva muy difícil de entender.
+
+Por esa razón, necesitamos una forma de organizar las variables y constantes, las funciones y tenerlo todo bien agrupado, de modo que con el tiempo, sea sencillo de entender, modificar y ampliar. Esa agrupación, en programación, se denomina Clase.
+
+En la programación orientada a objetos se tiene un concepto llamado **Clase** y otro concepto llamado __Objeto__
+
+### **Clases en Programación Orientada a Objetos**
+
+Como habrás podido entender, las clases son declaraciones de objetos, también se podrían definir como abstracciones de objetos. Esto quiere decir que la definición de un objeto es la clase. Cuando programamos un objeto y definimos sus características y funcionalidades en realidad lo que estamos haciendo es programar una clase. En los ejemplos anteriores en realidad hablábamos de las clases coche o fracción porque sólo estuvimos definiendo, aunque por encima, sus formas.
+
+#### Propiedades en clases
+
+Las propiedades o atributos son las características de los objetos o ejemplares de una clase. Cuando definimos una propiedad normalmente especificamos su nombre y su tipo.
+
+Aunque no es una manera muy correcta de hablar, nos podemos hacer a la idea de que las propiedades son algo así como variables donde almacenaremos los datos relacionados con los objetos.
+
+#### Métodos en las clases
+
+Son las funcionalidades asociadas a los objetos, que son implantadas o programadas dentro de las clases. Es decir, cuando estamos programando las clases, las funciones que creamos dentro asociadas a esas clases las llamamos métodos.
+
+Aunque los métodos son como funciones, es importante que los llames métodos para que quede claro que son funciones que existen dentro del contexto de una clase, funciones que podremos invocar sobre todos los objetos creados a partir de una clase.
+
+### **Objetos en Programación Orientada a Objetos**
+
+Los objetos son ejemplares de una clase. A partir de una clase puedo crear ejemplares (objetos) de esa clase, que tendrán por tanto las características y funcionalidades definidas en esa clase.
+
+Cuando creamos un ejemplar tenemos que especificar la clase a partir de la cual se creará. Esta acción de crear un objeto a partir de una clase se llama instanciar (que viene de una mala traducción de la palabra instace que en inglés significa ejemplar). Por ejemplo, un objeto de la clase fracción es por ejemplo 3/5. El concepto o definición de fracción sería la clase, pero cuando ya estamos hablando de una fracción en concreto 4/7, 8/1000, o cualquier otra, la llamamos objeto.
+
+Para crear un objeto se tiene que escribir una instrucción especial que puede ser distinta dependiendo el lenguaje de programación que se emplee, pero será algo parecido a esto.
+~~~JS
+miCoche = new Coche()
+~~~
+
+Con la palabra "new" especificamos que se tiene que crear una instancia de la clase que sigue a continuación.
+
+En este caso **"Coche"** sería el nombre de la clase. Con la palabra **"new"** se crea una nueva instancia de coche, un objeto concreto de la clase coche y ese objeto se almacena en la variable **"miCoche"**.
+
+Dentro de los paréntesis podríamos colocar parámetros con los que inicializar el objeto de la clase coche, como podría ser su color, o su marca.
+
+#### Estados en objetos
+
+Cuando tenemos un objeto sus propiedades toman valores. Por ejemplo, cuando tenemos un coche la propiedad color tomará un valor en concreto, como por ejemplo rojo o gris metalizado. El valor concreto de una propiedad de un objeto se llama estado.
+
+Para acceder a un estado de un objeto para ver su valor o cambiarlo se utiliza el operador punto.
+~~~JS
+miCoche.color = "rojo"
+~~~
+
+El objeto es **miCoche**, luego colocamos el operador punto y por último el nombre de la propiedad a la que deseamos acceder. En este ejemplo estamos cambiando el estado de la propiedad "color" del objeto al valor **"rojo"**. Esto lo hacemos con una simple asignación.
+
+#### Mensajes en objetos
+
+Un mensaje en un objeto es la acción de efectuar una llamada a un método. Por ejemplo, cuando le decimos a un objeto coche que se ponga en marcha estamos pasándole el mensaje "ponte en marcha".
+Para mandar mensajes a los objetos utilizamos el operador punto, seguido del método que deseamos invocar y los paréntesis, como en las llamadas a las funciones.
+
+~~~JS
+miCoche.ponteEnMarcha()
+~~~
+
+En este ejemplo pasamos el mensaje **"ponteEnMarcha"** al objeto **"miCoche"**.
+
+Después del nombre del método que queremos invocar hay que colocar paréntesis, igual que cuando invocamos una función. Dentro de los paréntesis irían los parámetros, si es que el método los requiere.
+
+![](http://conogasi.org/wp-content/uploads/2017/11/conceptos-poo-progra-visual-8-638.jpg)
+
+En JavaScript, la creación de clases y objetos se hizo posible en ES6, también conocido como ECMAScript 2015. A partir de esta versión, se pueden crear clases utilizando la sintaxis de la palabra clave class. Veamos un ejemplo simple de la definición de una clase en JavaScript:
+~~~JS
+class Persona {
+    constructor(nombre, edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+
+    presentarse() {
+        console.log(
+            `Hola, mi nombre es ${this.nombre} y tengo ${this.edad} años.`
+        );
+    }
+}
+~~~
+
+En este ejemplo, hemos definido una clase Persona con dos propiedades: nombre y edad. También hemos agregado un método llamado presentarse que imprimirá una breve presentación de la persona.
+
+Ahora que hemos definido nuestra clase, podemos crear objetos a partir de ella utilizando la sintaxis new.
+~~~JS
+const p1 = new Persona("Juan", 25);
+const p2 = new Persona("María", 30);
+
+p1.presentarse();
+// Salida: Hola, mi nombre es Juan y tengo 25 años.
+
+p2.presentarse();
+// Salida: Hola, mi nombre es María y tengo 30 años.
+~~~
+En este ejemplo, hemos creado dos objetos a partir de la clase Persona: p1 y p2. Cada uno de ellos tiene un nombre y una edad diferente. Luego, hemos llamado al método presentarse para que cada objeto muestre una presentación diferente.
+
+Es importante tener en cuenta que, en JavaScript, las clases son principalmente azúcar sintáctica sobre los prototipos. Esto significa que, aunque la sintaxis de clase pueda parecer más amigable para los programadores que vienen de lenguajes como Java o C++, sigue siendo importante entender cómo funciona la herencia prototípica en JavaScript.
+
+~~~
+ La definición de clases y objetos es un concepto fundamental en la programación orientada a objetos en JavaScript. Con la sintaxis class, podemos crear clases que actúen como plantillas para la creación de objetos. Es importante recordar que, aunque las clases en JavaScript pueden parecer diferentes a las clases en otros lenguajes de programación, siguen siendo una herramienta muy útil para la creación de objetos y la organización del código.
+~~~
+
+### **Métodos y Propiedades de los Objetos**
+
++ La Programación Orientada a Objetos (POO) es uno de los paradigmas más populares hoy en día en la programación. La mayoría de los lenguajes modernos, incluyendo JavaScript, han incorporado este paradigma, que divide la lógica de la aplicación en objetos.
+
++ En JavaScript, los objetos son una colección de propiedades y métodos. Las propiedades son valores asociados con el objeto, mientras que los métodos son funciones que permiten realizar acciones con el objeto. En este artículo, vamos a hablar de los métodos y propiedades de los objetos en JavaScript.
+
++ Uno de los métodos más populares en JavaScript es el método “hasOwnProperty”. Este método verifica si el objeto tiene una propiedad con un nombre determinado. Por ejemplo, si tenemos un objeto llamado “persona” con una propiedad llamada “nombre”, podemos verificar si esta propiedad existe usando el siguiente código:
+~~~JS
+var persona = { nombre: "Juan", edad: 30 };
+console.log(persona.hasOwnProperty("nombre")); // true
+console.log(persona.hasOwnProperty("apellido")); // false
+~~~ 
+
+Otro método interesante es __Object.keys__, que devuelve un array con los nombres de las propiedades del objeto. Por ejemplo:
+~~~JS
+var persona = { nombre: "Juan", edad: 30 };
+console.log(Object.keys(persona)); // ["nombre", "edad"]
+~~~
+También podemos utilizar el método __“Object.values”__ para obtener un array con los valores de cada propiedad del objeto. Por ejemplo:
+~~~JS
+console.log(Object.values(persona)); // ["Juan", 30]
+~~~
+
+Además, JavaScript proporciona un método llamado “Object.assign”, que nos permite combinar objetos. Por ejemplo, podemos unir dos objetos “persona” en uno solo que tenga todas las propiedades de ambos:
+~~~JS
+var persona1 = { nombre: "Juan", edad: 30 };
+var persona2 = { apellido: "Pérez", país: "México" };
+var persona3 = Object.assign({}, persona1, persona2);
+console.log(persona3); // { nombre: "Juan", edad: 30, apellido: "Pérez", país: "México" }
+~~~
+
+Por último, mencionaremos un método que nos permite eliminar una propiedad de un objeto, “delete”:
+~~~JS
+var persona = { nombre: "Juan", edad: 30 };
+delete persona.edad; // eliminamos la propiedad "edad" del objeto "persona"
+console.log(persona); // { nombre: "Juan" }
+~~~
+
+~~~
+ Los métodos y propiedades de los objetos nos permiten trabajar de manera más eficiente y clara con los datos que manejamos en JavaScript. Es importante conocer estos métodos para poder exprimir al máximo el potencial de este lenguaje. ¡A seguir programando!
+~~~
+
+Ahora bien, la POO también se basa en cuatro conceptos fundamentales: abstracción, encapsulamiento, herencia y polimorfismo.
+
++ ***Abstracción***
+
+Es la capacidad de un objeto de representar algo de manera similar a como se manifiesta en la vida real. En otras palabras, permite identificar las características y acciones relevantes de un objeto, ignorando aquellas que no son necesarias.
+
+La abstracción es una técnica para ocultar detalles innecesarios y enfocarse en lo esencial. En la programación orientada a objetos, esto significa definir comportamientos abstractos para una clase sin implementarlos directamente.
+
+En JavaScript, la abstracción se logra mediante el uso de clases abstractas y métodos abstractos. Una clase abstracta es simplemente una clase que no se puede instanciar directamente. En su lugar, se utiliza como una base para otras clases que la extienden. Un método abstracto es un método que se declara sin una implementación.
+
+Para implementar una clase abstracta en JavaScript, debemos usar la palabra clave abstract antes del nombre de la clase. Para implementar un método abstracto, debemos declarar el método sin una implementación en la clase abstracta y luego implementarlo en cada una de sus clases hijas.
+~~~JS
+abstract class Animal {
+  abstract hacerSonido();
+}
+
+class Perro extends Animal {
+  hacerSonido() {
+    console.log('Guau Guau!');
+  }
+}
+
+const perro = new Perro();
+perro.hacerSonido(); // "Guau Guau!"
+~~~
+
+En este ejemplo, la clase Animal es abstracta y el método hacerSonido() se declara sin una implementación. La clase Perro extiende la clase Animal y sobrescribe el método hacerSonido().
+~~~
+ El polimorfismo y la abstracción son conceptos muy importantes en la programación orientada a objetos. En JavaScript, podemos implementar estos conceptos utilizando clases hijas y clases abstractas. Al entender estos conceptos, podemos crear programas más flexibles y fáciles de mantener.
+~~~
+
++ ***Encapsulamiento***
+
+Es la técnica que permite ocultar los detalles internos de los objetos. Esto significa que el objeto interactúa con el mundo exterior a través de métodos, pero no de manera directa.
+
+El encapsulamiento es otro concepto importante de la programación orientada a objetos. Se refiere a la capacidad de una clase de ocultar su implementación interna y exponer solo una interfaz pública para interactuar con ella. Esto nos permite mejorar la modularidad y el mantenimiento del código, ya que podemos cambiar la implementación interna de una clase sin afectar a las otras partes del programa que la utilizan.
+
+En JavaScript, no existe una forma nativa de implementar el encapsulamiento, ya que todas las propiedades y métodos de un objeto son públicos por defecto. Sin embargo, podemos emular el encapsulamiento utilizando técnicas de clausura y funciones constructoras.
+~~~JS
+function Animal(nombre) {
+    this.getNombre = function () {
+        return nombre;
+    };
+    this.hablar = function () {
+        console.log(`${nombre} hace ruido`);
+    };
+}
+
+const miAnimal = new Animal("Tigre");
+console.log(miAnimal.getNombre()); // "Tigre"
+miAnimal.hablar(); // "Tigre hace ruido"
+~~~
+En este ejemplo, creamos una función constructora Animal que toma un nombre como parámetro. Dentro de la función constructora, definimos dos métodos: getNombre, que devuelve el nombre del animal, y hablar, que imprime un mensaje por la consola. Estos métodos tienen acceso a la variable nombre gracias a la técnica de clausura.
+
+Luego, creamos una instancia de la función constructora Animal y llamamos a sus métodos getNombre y hablar. Como puedes ver, solo tenemos acceso al nombre del animal a través del método getNombre, y no podemos acceder directamente a la variable nombre. De esta forma, hemos emulado el encapsulamiento en JavaScript.
+
+~~~
+ La herencia y el encapsulamiento son conceptos fundamentales de la programación orientada a objetos que nos permiten reutilizar código y mejorar la modularidad de nuestras aplicaciones. En JavaScript, podemos utilizar la palabra clave extends para crear clases hijas que hereden propiedades y métodos de una clase padre, y podemos emular el encapsulamiento utilizando técnicas de clausura y funciones constructoras. Esperamos que esta guía te haya resultado útil y que puedas aplicar estos conceptos en tus propios proyectos.
+~~~
+
++ ***Herencia***
+
+Es la capacidad de un objeto de adquirir las características y métodos de otro. Esto permite la reutilización de código y la simplificación de su estructura.
+
+La herencia es un mecanismo por el cual una clase puede heredar propiedades y métodos de otra clase. La clase que hereda se llama clase hija o subclase, y la clase de la que hereda se llama clase padre o superclase. De esta forma, podemos reutilizar código y evitar escribir las mismas funcionalidades en varias clases diferentes.
+
+Para crear una clase hija en JavaScript, utilizamos la palabra clave extends seguida del nombre de la clase padre:
+~~~JS
+class Animal {
+    constructor(nombre) {
+        this.nombre = nombre;
+    }
+    hablar() {
+        console.log(`${this.nombre} hace ruido`);
+    }
+}
+
+class Perro extends Animal {
+    hablar() {
+        console.log(`${this.nombre} ladra`);
+    }
+}
+
+const miPerro = new Perro("Fido");
+miPerro.hablar(); // "Fido ladra"
+~~~
+En este ejemplo, creamos la clase Animal con un constructor que toma un nombre como parámetro y un método hablar que simplemente imprime un mensaje por la consola.
+
+Luego, creamos la clase Perro utilizando la palabra clave extends para indicar que hereda de Animal. La clase Perro tiene su propio método hablar, que sobrescribe el método hablar de la clase Animal.
+
+Finalmente, creamos una instancia de la clase Perro y llamamos su método hablar, que imprime “Fido ladra”. Como puedes ver, la clase Perro hereda la propiedad nombre y el método hablar de la clase Animal, pero también tiene su propia implementación del método hablar.
+
++ ***Polimorfismo***
+
+Es la capacidad de un objeto de comportarse de distintas formas en función del contexto en el que se utiliza.
+
+El polimorfismo es la habilidad de un objeto de tomar diferentes formas. En la programación orientada a objetos, esto significa que un objeto puede presentar diferentes comportamientos en función de su contexto. En JavaScript, el polimorfismo se logra utilizando el concepto de override.
+
+Un método es una función que está asociada con un objeto. Cuando se llama a un método, el objeto llama a la definición del método en su propia clase. En JavaScript, puede haber múltiples definiciones del mismo método, cada una en una clase diferente. Cuando se llama a un método, el objeto llama a la definición del método en su propia clase. Si hay una definición del mismo método en una clase hija, entonces esa definición anula (override) la definición original en la clase padre.
+
+Esto significa que un objeto de la clase hija puede tener un comportamiento diferente al comportamiento del objeto de la clase padre, incluso si están llamando al mismo método. Por ejemplo, si tenemos una clase Animal con un método hacerSonido(), y una clase hija Perro que anula el método hacerSonido(), entonces un objeto Perro hará un sonido diferente a un objeto de la clase Animal.
+~~~JS
+class Animal {
+    hacerSonido() {
+        console.log("Haciendo sonido...");
+    }
+}
+
+class Perro extends Animal {
+    hacerSonido() {
+        console.log("Guau Guau!");
+    }
+}
+
+const animal = new Animal();
+animal.hacerSonido(); // "Haciendo sonido..."
+
+const perro = new Perro();
+perro.hacerSonido(); // "Guau Guau!"
+~~~
+
+![](https://cdn.goconqr.com/uploads/node/image/59229474/desktop_46a485ef-dfd0-45ed-8fe3-70aa6202e95d.jpg)
+
+En JavaScript, estos conceptos se aplican mediante la creación de clases. Las clases son plantillas para crear objetos y establecer su estructura. Por ejemplo, podemos tener una clase Persona, que defina los datos y acciones que tendrá dicho objeto. A partir de esta clase, podemos crear varios objetos persona con los datos específicos de cada uno.
+
+![](https://hilmer.vip/wp-content/uploads/2022/12/Programacion-OOP.jpg)
+
+#### **Ejemplo**
+~~~JS
+class Persona {
+    constructor(nombre, edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+
+    caminar() {
+        console.log(`${this.nombre} está caminando.`);
+    }
+
+    hablar(mensaje) {
+        console.log(`${this.nombre} dice: ${mensaje}`);
+    }
+}
+
+const persona1 = new Persona("Juan", 25);
+const persona2 = new Persona("Ana", 30);
+
+persona1.caminar(); // "Juan está caminando."
+persona2.hablar("Hola"); // "Ana dice: Hola"
+~~~
+
+En este ejemplo, la clase Persona define los datos nombre y edad, así como las acciones caminar y hablar. A partir de esta clase, creamos dos objetos persona1 y persona2 y llamamos sus métodos para ejecutar las acciones correspondientes.
+
+~~~
+ La POO en JavaScript es una técnica que permite crear programas más organizados y escalables mediante el uso de objetos y clases. Si bien es necesario estudiar y entender los cuatro conceptos fundamentales, su aplicación puede simplificar la escritura de código y hacer el proceso de programación más eficiente.
+~~~
+
+### **Ventajas y Desventajas de la Programacion Orientada a Objetos en JS**
+
+La programación orientada a objetos (POO) es un paradigma de programación en el que los objetos se utilizan como componentes fundamentales. En lugar de escribir el código en función de variables y funciones, el código se estructura en torno a objetos, each with its own set of data and functions. En JavaScript, POO se utiliza ampliamente, pero ¿qué ventajas y desventajas tiene este enfoque?
+
+#### **Ventajas**
+
+La POO tiene varias ventajas en JavaScript, algunas de las cuales son:
+
+1. ***Reutilización***
+
+Al utilizar objetos y clases para encapsular el código, es más fácil reutilizarlo en diferentes partes del programa. Esto significa que se puede escribir la funcionalidad una vez y reutilizarla varias veces sin tener que copiar y pegar el código.
+
+Una de las formas más comunes en que se reutiliza el código en POO es mediante la herencia. La herencia se extiende y modifica una clase existente para crear una nueva clase que comparte la funcionalidad y características de la clase original.
+
+2. ***Modularidad***
+
+La POO en JavaScript ayuda a descomponer el código en módulos, que son más fáciles de entender y mantener. Cada objeto es autónomo, lo que significa que es más fácil detectar errores y solucionarlos en objetos específicos.
+
+3. ***Encapsulamiento***
+
+POO hace que el código sea más fácil de entender y mantener. Al encapsular el código, se limita el acceso a ciertas variables y funciones, lo que hace que el código sea más seguro y evita posibles errores. Esto también significa que puedes cambiar la implementación interna de una clase sin afectar a otras partes de tu código.
+
+#### **Desventajas**
+
+Aunque POO tiene muchas ventajas, también tiene algunas desventajas que deben tenerse en cuenta.
+
+1. ***Curva de aprendizaje***
+
+La programación orientada a objetos puede ser difícil de entender para los nuevos programadores. El concepto de objetos, clases y herencia puede ser abrumador, lo que hace que la POO sea menos accesible para los principiantes.
+
+2. ***Velocidad***
+La programación orientada a objetos puede ser más lenta que otros enfoques. Esto se debe a que la POO involucra una capa adicional de abstracción, lo que puede disminuir el rendimiento de las aplicaciones.
+
+3. ***Tamaño del código***
+
+POO puede llevar a un aumento en el tamaño del código, que puede dificultar su lectura y mantenimiento. Al encapsular el código en objetos y clases, el código puede parecer más largo y repetitivo.
+
+~~~
+ La programación orientada a objetos es una técnica poderosa que tiene muchas ventajas en JavaScript. Reutilización, modularidad y encapsulamiento son solo algunas de las ventajas que la POO tiene para ofrecer. Sin embargo, también tiene algunas desventajas que deben tenerse en cuenta. La curva de aprendizaje, la velocidad y el tamaño del código son algunos de los desafíos que deben superarse para aprovechar al máximo la POO en JavaScript.
+~~~
+
+### **Prácticas Recomendadas para Programar en JavaScript con Programación Orientada a Objetos**
+
++ La primera práctica recomendada es **nombrar adecuadamente las variables y funciones**. Es importante ser descriptivo al nombrar las variables y las funciones para que sea fácil entender el propósito que tienen en el código. Por ejemplo, si tienes una clase llamada “Coche”, es mejor llamar a la función que cambia el estado del motor de “cambiaEstadoMotor()” en lugar de “metodoA()”.
+
++ Otra práctica importante es **evitar el uso de variables globales**. Las variables globales pueden ser convenientes, pero pueden ser impredecibles y difíciles de depurar. Es mejor encapsular las variables dentro de una función o clase para que no interfieran con otras partes del programa.
+
++ También recomendamos **hacer uso de la herencia y la composición**. Estos son conceptos clave en Programación Orientada a Objetos. La herencia se usa para crear nuevas clases que heredan atributos y métodos de una clase base. La composición se usa para crear objetos complejos a partir de otros objetos más simples. Estos conceptos dan la flexibilidad de crear clases y objetos complejos a partir de componentes más simples.
+
++ Además, es importante **evitar la redundancia de código**. Si tienes fragmentos de código que se repiten en varias funciones o clases, trata de encapsularlos en una función independiente para evitar duplicar código en diferentes lugares del programa.
+
++ Finalmente, recomendamos usar comentarios en el código. Aunque es importante escribir código claro y descriptivo, también es útil para otros programadores leer comentarios que expliquen la lógica detrás del código y cómo funciona.
+
+## **7. Que es una promesa JS?
 

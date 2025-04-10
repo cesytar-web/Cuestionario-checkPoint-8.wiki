@@ -477,7 +477,6 @@ Al igual que  var, las declaraciones let se elevan a la parte superior. A difere
 
 ![](https://i.pinimg.com/736x/d9/93/26/d9932695d8538e6d112bac6764a41d46.jpg)
 
-
 __const__
 
 Las variables declaradas con const también tienen un alcance de bloque, pero no se les puede reasignar un nuevo valor después de ser declaradas.
@@ -810,8 +809,11 @@ Pensemos en una estructura de datos común y una tarea repetitiva
 ### Beneficios de la deconstrucción de objetos
 
 1. Código más limpio y legible : La deconstrucción reduce la cantidad de líneas de código necesarias para extraer propiedades de un objeto.
+
 2. Asignación simultánea : Permite asignar múltiples variables en una sola línea, haciendo el código más compacto.
+
 3. Valores por defecto : La deconstrucción permite asignar valores por defecto a variables si la propiedad no existe en el objeto.
+
 4. Renombrado de variables : Se pueden renombrar las variables al deconstruir, lo que es útil para evitar conflictos de nombres.
 
 Imagina que queremos extraer datos de un arreglo. ¿cómo se haría esto?
@@ -941,7 +943,7 @@ La desestructuración en JavaScript puede encontrarse mucho más en relación a 
 
 ### Características
 
-#### Asignación de valores por defecto
++ Asignación de valores por defecto
 
 Es posible asignar valores por defecto a las variables si la propiedad que se intenta deconstruir no existe en el objeto. Esto se hace utilizando el operador =.
 
@@ -958,7 +960,7 @@ console.log(ciudad); // Desconocida
 
 En este ejemplo, la propiedad ciudad no existe en el objeto persona, por lo que la variable ciudad toma el valor por defecto 'Desconocida'.
 
-#### Renombrado de variables
++ Renombrado de variables
 
 Es posible renombrar las variables mientras se deconstruye un objeto utilizando la sintaxis propiedad: nuevo Nombre.
 
@@ -976,7 +978,7 @@ console.log(años);           // 30
 
 En este ejemplo, la propiedad nombre se deconstruye en la variable nombre Completo y edad en años.
 
-#### Deconstrucción anidada
++ Deconstrucción anidada
 
 La deconstrucción también puede ser utilizada en objetos anidados, permitiendo extraer propiedades de objetos dentro de otros objetos.
 
@@ -997,7 +999,7 @@ console.log(pais);   // México
 
 En este ejemplo, extraemos ciudad y país del objeto dirección que está anidado dentro del objeto persona.
 
-#### Deconstruccion con parámetros de función
++ Deconstruccion con parámetros de función
 
 La deconstrucción de objetos es especialmente útil cuando se trabaja con parámetros de funciones, permitiendo pasar objetos completos y deconstruir sus propiedades directamente en la firma de la función.
 
@@ -1014,12 +1016,12 @@ const persona = {
   ciudad: 'Mazatlán'
 };
 ~~~
-mostrarInformacion(persona);
 
+mostrarInformacion(persona);
 
 En este ejemplo, la función mostrar Informacion recibe un objeto y deconstruye sus propiedades directamente en los parámetros.
 
-#### Intercambio de variables
++ Intercambio de variables
 
 ~~~JS
 let a = 1, b = 2;
@@ -1029,7 +1031,7 @@ console.log(a); // 2
 console.log(b); // 1
 ~~~
 
-#### Deconstruccion en la Importación de Modulos
++ Deconstruccion en la Importación de Modulos
 
 Otro uso práctico de la deconstrucción es en la importación de módulos. Cuando importamos varios elementos de un módulo, podemos deconstruirlos directamente en la declaración de importación.
 
@@ -1039,7 +1041,7 @@ import { useState, useEffect } from 'react';
 
 En este ejemplo, deconstruimos useState y useEffect directamente desde el módulo 'react'.
 
-#### Deconstrucción en ciclos
++ Deconstrucción en ciclos
 
 La deconstrucción puede ser utilizada en ciclos para iterar sobre arreglos de objetos y extraer sus propiedades de manera concisa.
 ~~~JS
@@ -1350,7 +1352,7 @@ console.log(Math.max(...numeros)); // 7
 
 + Utilizarlo en una función personalizada para calcular promedios o estadísticas a partir de valores almacenados en arrays.
 
-4. **Convertir strings en arrays
+4. **Convertir strings en arrays**
 ~~~JS
 const palabra = 'JavaScript';
 const letras = [...palabra];
@@ -1804,3 +1806,354 @@ POO puede llevar a un aumento en el tamaño del código, que puede dificultar su
 
 ## **7. Que es una promesa JS?**
 
+Una promesa (promise) es un objeto que representa la terminación o el fracaso de una operación que va a tardar un tiempo desconocido en obtener la respuesta de esa operación.
+
+Las promesas son herramientas de los lenguajes de programación que nos sirven para gestionar situaciones futuras en el flujo de ejecución de un programa.
+Una promise puede tener estos estados (PromiseState):
+
+
++ pending (pendiente): estado inicial, aún no se ha resuelto, ni tampoco ha fallado.
+
++ fulfilled (cumplida): lo que significa que la operación se ha resuelto con éxito.
+
++ rejected (rechazada): lo que significa que la operación ha fallado.
+
+El objeto promesa funciona como un contenedor para un valor que no necesariamente conocemos cuando la promesa es creada. En una operación asíncrona, nos permite asociar distintos controladores al resultado si se cumple con éxito, o a los motivos del error si ha fallado.
+
+Las promesas nos ayudan a gestionar acciones asíncronas como peticiones a otros sitios fuera de nuestro entorno de ejecución en los cuales desconocemos el tiempo que va a tardar en ejecutarse y devolvernos esa información que hemos solicitado.
+
+![](https://codesyariah122.github.io/assets/images/post/promise/promise.png)
+
++ **then**: usado para indicar qué hacer en caso que la promesa se haya ejecutado con éxito.
+
++ **catch**: usado para indicar qué hacer en caso que durante la ejecución de la operación se ha producido un error.
+
+Ambos métodos debemos usarlos pasándoles la función callback a ejecutar en cada una de esas posibilidades.
+~~~JS
+referenciaFirebase.set(data)
+  .then(function(){
+    console.log('el dato se ha escrito correctamente');
+  })
+  .catch(function(err) {
+    console.log('hemos detectado un error', err');
+  });
+~~~
+
+Fíjate que "referenciaFirebase.set(data)" nos devuelve una promesa. Sobre esa promesa encadenamos dos métodos, then() y catch(). Esos dos métodos son para gestionar el futuro estado de la escritura en Firebase y están encadenados a la promesa. Por si acaso no se entiende eso, podríamos leer este mismo código de esta manera.
+~~~JS
+referenciaFirebase.set(data).then(function(){
+  console.log('el dato se ha escrito correctamente');
+}).catch(function(err) {
+  console.log('hemos detectado un error', err');
+});
+~~~
+
+Igual así se ve mejor qué es lo que me refiero cuando digo que están encadenados. Insisto en esto para que nos demos cuenta que los then() y catch() forman parte de la misma cosa (la promesa devuelta por el método set() de Firebase). Además, porque encadenar promesas es algo bastante normal y así nos vamos familiarizando.
+
+### Uso **'Then'** para encadenar promesas
+
+Imagina que quieres hacer algo y repetirlo por cuatro veces, ejecutando la función hacerAlgoPromesa() repetidas veces, de manera secuencial, una después de la otra.
+~~~JS
+hacerAlgoPromesa()
+.then( hacerAlgoPromesa )
+.then( hacerAlgoPromesa )
+.then( hacerAlgoPromesa )
+~~~
+
+Para tomar varias llamadas asíncronas y sincronizarlas una luego de la otra, podeos utilizar el encadenamiento de promesas. Esto nos permite utilizar el valor resultante de una promesa en subsecuentes callbacks.
+
+~~~js
+Promise.resolve('alguna')
+  .then(function(string) { // <-- Esto sucederá luego de que se resuelva la promesa anterior (devolviendo el valor 'alguna')
+    return new Promise(function(resolve, reject) {
+      setTimeout(function() {
+        string += ' cosa';
+        resolve(string);
+      }, 1);
+    });
+  })
+  .then(function(string) { // <-- Esto sucederá luego de que la nueva promesa del .then anterior se resuelva
+    console.log(string); // <-- Se muestra 'alguna cosa' en la consola
+  });
+~~~
+
+Las promesas se originaron en el ámbito de la programación funcional, aunque diversos paradigmas las han incorporado, generalmente para gestionar la programación asíncrona. 
+
+En resumen, nos permiten definir cómo se tratará un dato que sólo estará disponible en un futuro. Es decir, mediante las promesas podemos indicar qué se realizará con ese dato más adelante cuando haya sido devuelto por un proceso asíncrono.
+
+Ahora con ES6 podemos beneficiarnos de las ventajas de las promesas a la hora de escribir un código más limpio y claro. 
+~~~
+Aunque en Javascript las promesas se introdujeron en ES6 (estándar ECMAScript 2015), lo cierto es que se vienen usando desde hace tiempo, ya que varias librerías las habían implementado para solucionar sus necesidades de una manera más elegante. Aunque ahora estas bibliotecas independientes para implementar promesas en Javascript están en desuso, durante un tiempo se utilizaron bastante, como único propósito facilitar la mejora del código asíncrono, antes que el propio Javascript "Vanilla" las incorporarse.
+~~~
+
+Una promesa es un objeto que representa la terminación o el fracaso de una operación asíncrona, y el valor resultante.
+~~~JS
+var promise = new Promise(function(resolve, reject) {
+  // hacemos algo, entonces…
+
+  if (/* todo funciono */) {
+    resolve("Mira, funcionó!");
+  }
+  else {
+    reject(Error("Se rompe"));
+  }
+});
+~~~
+
+### Porque usar promesas en JavaScript?
+
+Cada vez que esperemos información que no estén directamente bajo nuestro control, deberíamos recibir una promesa. Las promesas van a evitar que la aplicación se bloquee cada vez que tengamos que esperar un resultado que vaya a tardar un tiempo desconocido, la devolución de unos datos pedidos a una API, eventos, acciones de usuario, etc.
+
+Un caso real podrías ser la petición de datos a una API, esta, a su vez depende de un servidor o una base datos y puede tarde un tiempo desconocido en responder, así que sin una promesa, al ejecutarse la petición nuestra aplicación se quedaría esperando la respuesta hasta recibirla el tiempo que fuera (en el mejor de los casos de que la recibamos y no sea esta un error.)
+ 
+
+### Ejemplos de Promesas en JavaScript: Cómo Crear tus propios Promise
+
+Para consumirlas, usaremos .then, async/await, pero ¿cómo creamos una promesa?, hay varias maneras:
+
+#### **new Promise**
+
+Crearemos una instancia del objeto Promise y le pasaremos como callback (resolve, reject) donde:
+
++ resolve: Devuelve un nuevo objeto Promise que se resuelve con el valor dado: resolve(valor). 
+
++ reject: Devuelve un nuevo objeto Promise que se rechaza por el motivo indicado: reject(motivo).
+~~~JS
+const miPromesa = new Promise((resolve, reject) => {
+          const exito = true; 
+          // const existo = false;
+
+          if (exito) {
+            resolve("¡Éxito!");
+          } else {
+            reject("Ups.. hubo un error.");
+          }
+        });
+      }
+~~~
+
+#### **Promise.withResolvers()**
+
+Esto devuelve la promesa, pero además reject y resolve por separado.
+
+*Ejemplo:*
+
+![](https://carontestudio.com/blog/wp-content/uploads/2024/08/image-2.png)
+
+Puede ser útil si queremos pasar los métodos resolve y reject a otras partes de tu aplicación en lugar de hacer el trabajo dentro de la propia promesa.
+
+#### **Async**
+
+Escribiendo delante de una función “async”, esto cambiará la función y pasará de devolver una función convencional a devolver una promesa. Lo bueno de estas es que devolveremos un valor o una promesa, no tenemos que utilizar el método resolve, simplemente “return”.
+~~~JS
+async function fetchData() { return "Datos recibidos"; }
+console.log(fetchData())
+console.log( await fetchData())
+~~~
+
+![](https://www.freecodecamp.org/espanol/news/content/images/2021/03/maxresdefault-1-.jpg)
+
+### Promesas rechazadas en JavaScript
+
+Una promesa también puede ser rechazada. La mayoría del tiempo, se rechazan porque JS encuentra algún tipo de error mientras ejecuta el código asincrónico. En ese escenario, llama la función reject().
+
+Mira un ejemplo simple e inventado de como una promesa puede ser rechazada:
+
+~~~JS
+const miPromesa = new Promise((resolve, reject) => {
+  let a = false;
+  setTimeout(() => {
+    return (a) ? resolve('se encontró a'): reject('lo siento, no se encontró a');
+  }, 300);
+}); 
+~~~
+
+¿Puedes encontrar la razón por la cual esta promesa es rechazada? Si dijiste “porque a no es falso” !Felicitaciones¡
+
+La promesa en este ejemplo se resolverá con un rechazo, después de un tiempo de espera de 3 segundos, porque la declaración (a)? se resuelve en falso, lo que desencadenará reject.
+
+### Procesamiento de múltiples Promesas en JS
+
+#### *Promesas en secuencia*
+
+En muchos casos unas promesas dependen de otras, es decir, tienes que esperar que una promesa haya terminado y, con su resultado, ejecutar otra. En estos casos decimos que las promesas deben ejecutarse en secuencia.
+
+El ejemplo más típico de realización de una promesa en secuencia es el que hacemos para resolver una solicitud Ajax mediante Fetch, dado que para obtener el JSON de un servicio web necesitamos encadenar dos promesas. La primera para recibir una respuesta del servidor y la segunda para procesar esa respuesta y quedarnos con el cuerpo en un objeto.
+
+La manera de ejecutar promesas en secuencia es encadenar varios "then", como puedes ver aquí.
+~~~JS
+fetch("https://jsonplaceholder.typicode.com/todos/")
+  .then( response => response.json() )
+  .then( json => console.log(json) )
+~~~
+La función fetch() devuelve una promesa, que se resuelve cuando se recibe la respuesta del servidor. El primer "then" recibe la respuesta del servidor. Puedes examinar la respuesta para ver si es válida o verificar cualquier otra cosa. Sin embargo aquí solamente ejecutamos response.json() para obtener el objeto de respuesta. El método response.json() devuelve otra promesa que se encadena. El segundo "then" se ejecuta cuando se resuelve la segunda promesa y en él recibimos ya el json procesado y podemos hacer cualquier cosa con él.
+
+#### *Promesa en paralelo
+
+No siempre se necesitan ejecutar todas las promesas una detrás de otra. Muchas veces no son dependientes entre sí y podemos ejecutarlas a la vez, para ahorrar tiempo.
+
+Podríamos simplemente colocar el código de todas las promesas suelto e independiente entre sí. Algo como:
+~~~JS
+esperar(5000).then((res) => console.log("Uno"));
+esperar(1000).then((res) => console.log("Dos"));
+esperar(3000).then((res) => console.log("Tres"));
+console.log("Fin!");
+~~~
+
+¿En qué orden piensas que se mostrarán los distintos mensajes a la consola?
+
+Seguramente lo has adivinado…. será: "Fin! Dos Tres Uno".
+
+Pero a veces tienes que esperar a que se ejecuten todas las promesas para luego hacer alguna acción con todos los valores de respuesta. Por ejemplo, dado el código anterior nos gustaría que el mensaje "Fin!" fuera el último que se mostrase.
+
+![](https://desarrolloweb.com/media/5/Znu2V5kiiWuYaUrKRiNoo5R17rPUJWlXx0Wby1PK.jpeg)
+
+### **Conclusión**
+
++ Las promesas son ideales para la programación asíncrona, porque mantienen el orden en el código y la sencillez, con lo que también tus programas serán más claros y fáciles de extender o depurar. Has podido aprender a trabajar con promesas, además de crear tus propias implementaciones de funciones que devuelven promesas. Con todo ello serás capaz de sacarles un gran partido a estas herramientas para la mejora del código.
+
++ Sin embargo, para manejar promesas de una manera más avanzada hemos podido aprender a gestionar varias a la vez, tanto en secuencia (útil cuando la ejecución de una promesa depende del resultado producido por la anterior) como en paralelo (de manera que se realicen todas a una y ahorremos tiempo), algo que seguramente te será de utilidad más de una vez en tus aplicaciones Javascript.
+
++ En resumen, entender qué es una promesa en JavaScript y cómo utilizarla es fundamental para manejar operaciones asíncronas de manera efectiva. Con las promesas, puedes asegurarte de que tu código sea más limpio y manejable.
+
+
+## **8.- Que hacen async y await por nosotros?**
+
+Tenemos dos partes cuando usamos async/await en nuestro código.
+
+En primer lugar, tenemos la palabra clave async , que se pone delante de una declaración de función para convertirla en una función async.
+
+***Await***
+
+La sintaxis:
+~~~JS
+// funciona solamente dentro de funciones async
+let value = await promise;
+~~~
+
+**await** hace que JavaScript espere hasta que la promesa responda y devuelve su resultado.
+
+Aquí hay un ejemplo con una promesa que resuelve en 1 segundo:
+~~~JS
+async function f() {
+
+  let promise = new Promise((resolve, reject) => {
+    setTimeout(() => resolve("¡Hecho!"), 1000)
+  });
+
+  let result = await promise; // espera hasta que la promesa se resuelva (*)
+
+  alert(result); // "¡Hecho!"
+}
+
+f();
+~~~
+
+La ejecución de la función es pausada en la línea (*) y se reanuda cuando la promesa responde, con result volviéndose su resultado. Entonces el código arriba muestra “¡Hecho!” en un segundo.
+
+Una función asíncrona es una función que sabe que es posible que se use la palabra clave  await dentro de ella para invocar código asíncrono.
+
+***async*** 
+
+Se añade a las funciones para que devuelvan una promesa en lugar de un valor directamente.
+~~~JS
+const cargarDatos = async () => {
+  const url = "https://jsonplaceholder.typicode.com/todos/1";
+  const res = await fetch(url);
+  const datos = await res.json();
+  console.log(datos);
+};
+cargarDatos();
+~~~
+
+~~~JS
+// output en la consola
+{
+  completed: false,
+  id: 1,
+  title: "delectus aut autem",
+  userId: 1
+}
+~~~
+
+Cuando hablamos de programación asincrónica, nos referimos a la capacidad de ejecutar múltiples tareas simultáneamente y sin bloquear el flujo principal del programa. Esto significa que podemos realizar operaciones intensivas, como llamadas a una API o consultas a una base de datos, sin tener que esperar a que se completen antes de continuar con la ejecución del código.
+
+Aquí es donde entran en juego las palabras clave async y await. La palabra clave async se utiliza para definir una función asincrónica. Al marcar una función con async, le indicamos al intérprete que puede ejecutar otras tareas mientras espera el resultado de una operación asincrónica.
+
+![](https://jscurious.com/wp-content/uploads/2020/12/async_await_javascript.jpg)
+
+Una vez que tenemos una función asincrónica, podemos usar la palabra clave await dentro de ella para indicarle al intérprete que espere a que una operación asincrónica se complete antes de continuar con la ejecución del código. Esta característica es especialmente útil cuando trabajamos con promesas, ya que nos permite capturar su resultado de manera más sencilla y legible.
+
+#### Como una funcion Async devuelve un promesa
+
+Este es uno de los rasgos de las funciones asíncronas — se garantiza que sus valores de retorno se convertirán en promesas. Para manejar los datos devueltos por una función async podemos usar una palabra clave then para obtener los datos.
+~~~JS
+const cargarDatos = async () => {
+  try{
+    const url = "https://jsonplaceholder.typicode.com/todos/1";
+    const res = await fetch(url);
+    const datos = await res.json();
+    return datos
+  } catch(err) {
+    console.log(err)
+  }
+};
+
+const datos = cargarDatos().then(datos => console.log(datos));
+~~~
+
+![](https://res.cloudinary.com/matiasfha/image/upload/e_auto_contrast,g_south_west,l_text:montserrat_30:@matiasfha,x_20,y_10/c_scale,w_1024/l_logo,y_10,x_15,g_north_east,w_60/f_auto,q_auto/5c3a4f158548e32701414d254f2e4a4287e8c034-1280x710.jpg)
+
+
+### **Usando async/await**
+
+Las palabras clave async y await, implementadas a partir de ES2017, son una sintaxis que simplifica la programación asíncrona, facilitando el flujo de escritura y lectura de código; por lo que es posible escribir código que funcione de forma asíncrona, pero que se lea y estructure de forma síncrona. Async/await funciona con código basado en Promises, pero oculta las promesas para que la lectura sea más fluida y sencilla de entender.
+
+Al definir una función como async, podemos usar la palabra clave await antes de cualquier expresión que retorne una promesa. De esta forma, la ejecución de la función externa (la función async) se pausará hasta que se resuelva la Promesa.
+
+La palabra clave await recibe una Promesa y la convierte en un valor de retorno (o genera una excepción en caso de error). Cuando usamos await, JavaScript esperará hasta que finalice la Promesa. Si se completa con éxito (el término utilizado es fulfilled), el valor obtenido es retornado. Si la Promesa es rechazada (el término utilizado es rejected), se retorna el error arrojado por la excepción.
+
+*Ejemplo*:
+~~~JS
+let response = await fetch(`https://api.com/api/user/${userId}`);
+let userData = await response.json();
+~~~
+
+Solo puede usar await en funciones declaradas con la palabra-clave async, así que agréguela:
+~~~JS
+async function getUser(userId) {
+ let response = await fetch(`https://api.com/api/user/${userId}`);
+ let userData = await response.json();
+ return userData.name; // no es necesario await en el return
+}
+~~~
+
+Una función declarada como async significa que el valor de retorno de la función será, "por dentro de javascript", una Promesa. Si la promesa se resuelve normalmente, el objeto-promesa retornará el valor. Si arroja una excepción, podemos usar try/catch como estamos acostumbrados en los programas síncronos.
+
+![](https://www.atatus.com/blog/content/images/2022/11/async-await-in-typescript--2-.png)
+
+### Resumen
+
+El comando async antes de una función tiene dos efectos:
+
+1. Hace que siempre devuelva una promesa.
+
+2. Permite que sea usado await dentro de ella.
+
+El comando await antes de una promesa hace que JavaScript espere hasta que la promesa responda. Entonces:
+
+1. Si es un error, la excepción es generada — lo mismo que si throw error fuera llamado en ese mismo lugar.
+2. De otro modo, devuelve el resultado.
+Juntos proveen un excelente marco para escribir código asincrónico que es fácil de leer y escribir.
+
+### Conclusión
+
+1. **Async/Await** es una característica poderosa de JavaScript que simplifica la programación asíncrona al permitirnos escribir y manejar código asíncrono de manera síncrona. Al utilizar las palabras clave ‘await’ y ‘async’, podemos pausar la ejecución del código hasta que una promesa se cumpla o se rechace, lo que mejora la legibilidad y facilita el desarrollo en entornos web.
+
+2. El funcionamiento detallado de async y await en la programación web es un tema de gran relevancia en el ámbito de la programación y diseño web. Esta funcionalidad ofrece una manera más eficiente y clara de escribir código asíncrono en JavaScript, lo que puede mejorar significativamente el rendimiento y la capacidad de respuesta de las aplicaciones web.
+
+3. El uso de async y await simplifica enormemente la forma en que se maneja el flujo asíncrono en JavaScript. Antes de su introducción, era común utilizar callbacks o Promesas encadenadas para manejar operaciones asíncronas, lo que generaba un código anidado y difícil de leer. En cambio, con async y await, es posible escribir código que se asemeje a una ejecución secuencial, lo que mejora la legibilidad y facilita el mantenimiento.
+
+4. Cuando se utiliza async antes de una función, se indica que dicha función devuelve una Promesa. Una Promesa es un objeto utilizado para representar un valor que puede estar disponible ahora, en el futuro o nunca. Por su parte, await se utiliza dentro de una función async para indicar que se debe esperar a que una Promesa se resuelva antes de continuar con la ejecución del resto del código.
+
+![](https://miro.medium.com/v2/resize:fit:1024/1*Utp2vV7QH6ZSCZh444-t8Q.png)
